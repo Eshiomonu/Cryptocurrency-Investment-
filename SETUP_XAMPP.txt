@@ -1,0 +1,106 @@
+=====================================================
+ BITTWIZE — XAMPP WINDOWS SETUP & 500 ERROR FIXES
+=====================================================
+
+STEP 1: ENABLE .htaccess SUPPORT
+─────────────────────────────────
+Open: C:\xampp\apache\conf\httpd.conf
+
+Find this block (around line 268):
+    <Directory "C:/xampp/htdocs">
+        Options Indexes FollowSymLinks Includes ExecCGI
+        AllowOverride None          ← CHANGE THIS
+        Require all granted
+    </Directory>
+
+Change:  AllowOverride None
+To:      AllowOverride All
+
+Save the file and restart Apache in XAMPP Control Panel.
+
+
+STEP 2: INSTALL DATABASE
+────────────────────────
+1. Start MySQL in XAMPP Control Panel
+2. Open: http://localhost/phpmyadmin
+3. Click "New" in left sidebar
+4. Database name: bittwize_db
+5. Collation: utf8mb4_unicode_ci
+6. Click Create
+7. Click bittwize_db → Import tab
+8. Choose file: bittwize.sql → Go
+
+
+STEP 3: CONFIGURE SITE URL
+───────────────────────────
+If your folder is at: C:\xampp\htdocs\bittwize\
+Then your SITE_URL is: http://localhost/bittwize
+
+If your folder is at: C:\xampp\htdocs\ (root)
+Then your SITE_URL is: http://localhost
+
+Edit includes/config.php:
+    define('SITE_URL', 'http://localhost/bittwize');
+
+
+STEP 4: RUN THE INSTALLER
+──────────────────────────
+Visit: http://localhost/bittwize/install.php
+Fill in your database details and click Install.
+
+OR manually edit includes/config.php:
+    define('DB_HOST', 'localhost');
+    define('DB_USER', 'root');
+    define('DB_PASS', '');        ← XAMPP default is blank
+    define('DB_NAME', 'bittwize_db');
+
+
+STEP 5: FIX FOLDER PERMISSIONS (if uploads fail)
+─────────────────────────────────────────────────
+Windows: 
+1. Right-click uploads\ folder → Properties
+2. Click Security tab → Edit
+3. Add IUSR user → give Write permission
+4. Repeat for uploads\proofs\
+
+Linux/Mac:
+    chmod 755 uploads/ uploads/proofs/ includes/ logs/
+
+
+STEP 6: VERIFY INSTALLATION
+────────────────────────────
+Run: http://localhost/bittwize/diagnostics.php
+This shows all system checks and connection status.
+
+
+DEFAULT ADMIN LOGIN
+────────────────────
+URL:      http://localhost/bittwize/admin/login.php
+Email:    admin@bittwize.com
+Password: password
+
+⚠️  CHANGE THE PASSWORD IMMEDIATELY AFTER LOGIN!
+
+
+COMMON 500 ERROR CAUSES
+─────────────────────────
+1. AllowOverride None in httpd.conf  → Change to All
+2. PHP extension missing             → Enable in php.ini
+3. Database not imported             → Import bittwize.sql
+4. Wrong SITE_URL in config.php      → Update to your actual URL
+5. Session directory not writable    → Check tmp folder permissions
+6. Syntax error in PHP file          → Check Apache error.log
+
+
+ERROR LOG LOCATIONS (XAMPP)
+────────────────────────────
+Apache errors: C:\xampp\apache\logs\error.log
+PHP errors:    C:\xampp\php\logs\php_error_log
+
+
+NEED MORE HELP?
+────────────────
+Run the diagnostics page: http://localhost/bittwize/diagnostics.php
+It will pinpoint exactly what is wrong.
+
+=====================================================
